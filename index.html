@@ -1,405 +1,973 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praticamente Tudo - Distribuidor de Eletrônicos</title>
-    <meta name="description" content="Distribuidor de produtos eletrônicos e acessórios. Atacado e Varejo.">
-    <!-- Google Fonts: Inter -->
+    <title>Cyber Cartuchos e Informática | Soluções em Impressão e Computadores</title>
+    <meta name="description" content="Cyber Cartuchos e Informática em Goiânia, GO. Venda de suprimentos originais, assistência técnica especializada em impressoras, computadores e notebooks. Fale conosco pelo WhatsApp.">
+    
+    <!-- Google Fonts: Outfit (Titles) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- Tailwind CSS Custom Config -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        yellow: {
-                            brand: '#FFD700',
-                            hover: '#E5C100'
+                        brand: {
+                            navy: '#0B132B',       /* Deep corporate blue */
+                            blue: '#1C2541',       /* Secondary deep blue */
+                            royal: '#3A506B',      /* Royal accent blue */
+                            bright: '#0066FF',     /* Vibrant tech blue */
+                            light: '#F8FAFC',      /* Off-white bg */
+                            ice: '#F1F5F9'         /* Ice gray bg */
                         },
                         whatsapp: {
-                            DEFAULT: '#25D366',
+                            DEFAULT: '#25D366',    /* Official WhatsApp green */
                             hover: '#1EBE5D'
-                        },
-                        gray: {
-                            light: '#F5F5F5'
                         }
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        title: ['Outfit', 'sans-serif']
                     }
                 }
             }
         }
     </script>
+    
+    <!-- Premium Styles & Micro-Animations -->
     <style>
         body {
-            background-color: #F5F5F5;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
             -webkit-font-smoothing: antialiased;
         }
-        /* Hide scrollbar for category section */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        
+        .title-font {
+            font-family: 'Outfit', sans-serif;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
+
+        /* Glassmorphism Header */
+        .glass-header {
+            background: rgba(11, 19, 43, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
-        .product-card {
-            transition: all 0.2s ease-in-out;
+
+        /* Hover animation triggers */
+        .hover-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
-        .product-card:hover {
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            transform: translateY(-2px);
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Slide-in menu transition */
+        .mobile-drawer {
+            transition: transform 0.4s ease-in-out;
+        }
+
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C2541;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0066FF;
+        }
+
+        /* Smooth filter visibility classes */
+        .catalog-item {
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
         }
     </style>
 </head>
-<body class="text-gray-900 font-sans">
+<body class="text-slate-800 flex flex-col min-h-screen">
 
-    <!-- Header / Topo -->
-    <header class="sticky top-0 z-50 shadow-sm">
-        <!-- Top Banner -->
-        <div class="bg-yellow-brand text-black py-1.5 px-4 text-center text-xs md:text-sm font-semibold tracking-wide uppercase">
-            <i class="fa-solid fa-bolt mr-2"></i> Distribuidor de Eletrônicos e Acessórios
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 glass-header border-b border-brand-blue/30 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-brand-bright rounded-xl flex items-center justify-center shadow-lg shadow-brand-bright/20 group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-solid fa-print text-xl text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight title-font leading-none flex items-center gap-1.5">
+                        Cyber <span class="text-brand-bright">Cartuchos</span>
+                    </span>
+                    <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">e Informática</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                <a href="#servicos" class="text-slate-300 hover:text-white transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-bright hover:after:w-full after:transition-all">Serviços</a>
+                <a href="#produtos" class="text-slate-300 hover:text-white transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-bright hover:after:w-full after:transition-all">Produtos</a>
+                <a href="#localizacao" class="text-slate-300 hover:text-white transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-bright hover:after:w-full after:transition-all">Localização</a>
+            </nav>
+
+            <!-- CTA Fale Conosco Button -->
+            <div class="hidden md:block">
+                <a href="https://wa.me/556235810063?text=Olá! Estava navegando no site da Cyber Cartuchos e gostaria de tirar uma dúvida." 
+                   target="_blank" rel="noopener noreferrer" 
+                   class="bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-lg shadow-whatsapp/20 hover:shadow-xl hover:shadow-whatsapp/30 transition-all hover:-translate-y-0.5 duration-300">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Fale Conosco
+                </a>
+            </div>
+
+            <!-- Hamburger Button for Mobile -->
+            <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-1.5 rounded-lg border border-slate-700/50 hover:bg-slate-800 transition-colors">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
         </div>
-        <!-- Main Navbar -->
-        <div class="bg-white px-4 py-4 border-b border-gray-200">
-            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-                <!-- Logo -->
-                <div class="flex items-center gap-2 w-full md:w-auto justify-center md:justify-start">
-                    <div class="w-10 h-10 bg-yellow-brand rounded-lg flex items-center justify-center">
-                        <i class="fa-solid fa-microchip text-2xl text-black"></i>
-                    </div>
-                    <div class="flex flex-col">
-                        <h1 class="text-2xl font-extrabold tracking-tight leading-none">Praticamente Tudo</h1>
-                        <span class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Atacado & Varejo</span>
-                    </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="mobile-drawer fixed top-[71px] left-0 w-full h-[calc(100vh-71px)] bg-brand-navy border-t border-brand-blue/40 z-40 transform -translate-x-full md:hidden flex flex-col p-6 gap-6 shadow-2xl justify-between">
+            <div class="flex flex-col gap-4">
+                <a href="#servicos" class="text-lg font-bold py-3 border-b border-brand-blue/30 flex items-center justify-between text-slate-200 hover:text-white transition-colors" onclick="toggleMenu()">
+                    <span>Serviços</span> <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+                </a>
+                <a href="#produtos" class="text-lg font-bold py-3 border-b border-brand-blue/30 flex items-center justify-between text-slate-200 hover:text-white transition-colors" onclick="toggleMenu()">
+                    <span>Produtos</span> <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+                </a>
+                <a href="#localizacao" class="text-lg font-bold py-3 border-b border-brand-blue/30 flex items-center justify-between text-slate-200 hover:text-white transition-colors" onclick="toggleMenu()">
+                    <span>Localização</span> <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+                </a>
+            </div>
+            
+            <div class="flex flex-col gap-4">
+                <div class="bg-brand-blue/40 border border-slate-700/30 p-4 rounded-xl text-xs text-slate-400">
+                    <p class="font-semibold text-slate-300 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-clock"></i> Atendimento:</p>
+                    <p>Segunda a Sexta: 08:00 às 18:00</p>
+                    <p>Sábado: 08:00 às 12:00</p>
                 </div>
-                
-                <!-- Search Bar -->
-                <div class="w-full md:max-w-md relative">
-                    <input type="text" placeholder="Buscar produtos, marcas..." class="w-full bg-gray-100 border border-gray-200 rounded-lg py-2.5 pl-4 pr-10 focus:outline-none focus:border-yellow-brand focus:ring-1 focus:ring-yellow-brand transition-colors text-sm">
-                    <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </button>
-                </div>
+                <a href="https://wa.me/556235810063?text=Olá! Estava navegando no site da Cyber Cartuchos e gostaria de tirar uma dúvida." 
+                   target="_blank" rel="noopener noreferrer" 
+                   class="w-full bg-whatsapp hover:bg-whatsapp-hover text-white text-center font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-colors">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Fale Conosco
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="bg-white border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col items-center text-center">
-            <span class="bg-yellow-brand/20 text-yellow-hover px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-yellow-brand/30">Estoque Completo</span>
-            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-black">Variedade e Preço de <br/><span class="text-yellow-hover">Distribuidor</span></h2>
-            <p class="text-gray-600 mb-8 max-w-2xl text-sm md:text-base font-medium">Equipe sua loja ou adquira no varejo com as melhores margens e garantia de qualidade. Estoque à pronta entrega.</p>
-            <a href="https://wa.me/5562996926096?text=Olá,%20gostaria%20de%20falar%20com%20um%20vendedor" target="_blank" rel="noopener noreferrer" class="bg-black text-white hover:bg-gray-800 transition-colors px-8 py-3.5 rounded-lg font-bold flex items-center gap-2 shadow-lg hover:shadow-xl">
-                Falar com Vendedor <i class="fa-brands fa-whatsapp text-yellow-brand text-lg"></i>
-            </a>
-        </div>
-    </section>
+    <!-- HERO SECTION -->
+    <section class="relative bg-brand-navy overflow-hidden py-16 lg:py-24 border-b border-brand-blue/20">
+        <!-- Abstract Tech Background Elements -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#1e3a8a_0%,transparent_50%)] opacity-30"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-bright rounded-full filter blur-[120px] opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content (Col 7) -->
+                <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-bright/10 border border-brand-bright/30 text-brand-bright uppercase tracking-wide mb-6">
+                        <i class="fa-solid fa-shield-halved"></i> Tecnologia & Solidez em Goiânia
+                    </span>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white title-font tracking-tight leading-[1.1] mb-6">
+                        Soluções completas em <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Informática</span> e <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Impressão</span>.
+                    </h1>
+                    
+                    <p class="text-slate-300 text-lg sm:text-xl font-medium leading-relaxed max-w-2xl mb-8">
+                        Venda de equipamentos, suprimentos originais e assistência técnica especializada com agilidade para escritórios, comércios e clientes finais.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <a href="#servicos" 
+                           class="bg-whatsapp hover:bg-whatsapp-hover text-white text-center font-bold text-base px-8 py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-whatsapp/30 hover:scale-105 duration-300 transition-all">
+                            Solicitar Orçamento Rápido <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#produtos" 
+                           class="bg-brand-blue hover:bg-brand-royal text-slate-200 hover:text-white border border-brand-royal/40 text-center font-semibold text-base px-8 py-4 rounded-xl duration-300 transition-all">
+                            Ver Vitrine de Produtos
+                        </a>
+                    </div>
+                </div>
 
-    <!-- Sessão de Categorias -->
-    <section class="bg-white py-6 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4">
-            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Navegue por Categoria</h3>
-            <div class="flex overflow-x-auto gap-4 pb-2 no-scrollbar">
-                <!-- Categoria 1 -->
-                <a href="#" class="flex flex-col items-center gap-2 min-w-[80px] group">
-                    <div class="w-16 h-16 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-yellow-brand group-hover:bg-yellow-brand/10 transition-colors">
-                        <i class="fa-solid fa-mobile-screen-button text-2xl text-gray-700 group-hover:text-black"></i>
+                <!-- Custom Visual Image (Col 5) -->
+                <div class="lg:col-span-5 flex justify-center w-full relative">
+                    <div class="relative w-full max-w-md lg:max-w-none group">
+                        <!-- Tech background glow -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-bright to-emerald-500 rounded-2xl blur-lg opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+                        
+                        <!-- Main Image frame -->
+                        <div class="relative bg-brand-blue border border-brand-royal/30 p-2.5 rounded-2xl shadow-2xl overflow-hidden">
+                            <img src="./cyber_hero_banner.png" 
+                                 alt="Equipamentos e Serviços de Informática" 
+                                 class="w-full h-auto object-cover rounded-xl shadow-lg transition-transform duration-700 group-hover:scale-[1.02]">
+                        </div>
                     </div>
-                    <span class="text-xs font-semibold text-center text-gray-700 group-hover:text-black">Capinhas</span>
-                </a>
-                <!-- Categoria 2 -->
-                <a href="#" class="flex flex-col items-center gap-2 min-w-[80px] group">
-                    <div class="w-16 h-16 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-yellow-brand group-hover:bg-yellow-brand/10 transition-colors">
-                        <i class="fa-solid fa-headphones text-2xl text-gray-700 group-hover:text-black"></i>
-                    </div>
-                    <span class="text-xs font-semibold text-center text-gray-700 group-hover:text-black">Fones</span>
-                </a>
-                <!-- Categoria 3 -->
-                <a href="#" class="flex flex-col items-center gap-2 min-w-[80px] group">
-                    <div class="w-16 h-16 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-yellow-brand group-hover:bg-yellow-brand/10 transition-colors">
-                        <i class="fa-solid fa-plug text-2xl text-gray-700 group-hover:text-black"></i>
-                    </div>
-                    <span class="text-xs font-semibold text-center text-gray-700 group-hover:text-black">Cabos</span>
-                </a>
-                <!-- Categoria 4 -->
-                <a href="#" class="flex flex-col items-center gap-2 min-w-[80px] group">
-                    <div class="w-16 h-16 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-yellow-brand group-hover:bg-yellow-brand/10 transition-colors">
-                        <i class="fa-solid fa-shield-halved text-2xl text-gray-700 group-hover:text-black"></i>
-                    </div>
-                    <span class="text-xs font-semibold text-center text-gray-700 group-hover:text-black">Películas</span>
-                </a>
-                <!-- Categoria 5 -->
-                <a href="#" class="flex flex-col items-center gap-2 min-w-[80px] group">
-                    <div class="w-16 h-16 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-yellow-brand group-hover:bg-yellow-brand/10 transition-colors">
-                        <i class="fa-solid fa-speaker-deck text-2xl text-gray-700 group-hover:text-black"></i>
-                    </div>
-                    <span class="text-xs font-semibold text-center text-gray-700 group-hover:text-black">Caixas de Som</span>
-                </a>
-                <!-- Categoria 6 -->
-                <a href="#" class="flex flex-col items-center gap-2 min-w-[80px] group">
-                    <div class="w-16 h-16 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-yellow-brand group-hover:bg-yellow-brand/10 transition-colors">
-                        <i class="fa-solid fa-battery-full text-2xl text-gray-700 group-hover:text-black"></i>
-                    </div>
-                    <span class="text-xs font-semibold text-center text-gray-700 group-hover:text-black">Powerbanks</span>
-                </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Sessão de Produtos -->
-    <main class="max-w-7xl mx-auto px-4 py-12">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-extrabold text-black">Destaques da Semana</h2>
-            <a href="#" class="text-sm font-bold text-gray-500 hover:text-black hidden md:block">Ver todos os produtos <i class="fa-solid fa-arrow-right ml-1"></i></a>
-        </div>
+    <!-- SERVICES SECTION (GRID FOCUS) -->
+    <section id="servicos" class="py-20 lg:py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-bright bg-blue-50 border border-blue-200/50 px-3 py-1 rounded-full">Nossas Especialidades</span>
+                <h2 class="text-3xl sm:text-4xl font-bold title-font text-slate-900 mt-4 mb-4">Como a nossa loja resolve o seu problema</h2>
+                <p class="text-slate-500 text-lg">Oferecemos diagnóstico preciso, reparos ágeis e atendimento focado na sua produtividade diária.</p>
+            </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-            
-            <!-- Product 1 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=400&q=80" alt="Capinha Anti-impacto iPhone" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                    <span class="absolute top-2 left-2 bg-yellow-brand text-black text-[10px] font-bold px-2 py-0.5 rounded">Mais Vendido</span>
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Capinha Anti-impacto Transparente Premium</h3>
-                    <p class="text-xs text-gray-500 mb-3">Modelos iPhone 13/14/15</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 15,90 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Capinha%20Anti-impacto%20Transparente%20Premium" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product 2 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1628286909871-3841684826b5?w=400&q=80" alt="Cabo USB-C Turbo" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Cabo USB-C Turbo 100W Trançado 2m</h3>
-                    <p class="text-xs text-gray-500 mb-3">Carregamento Rápido</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 22,50 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Cabo%20USB-C%20Turbo%20100W" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product 3 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Fone Bluetooth TWS" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                    <span class="absolute top-2 left-2 bg-black text-white text-[10px] font-bold px-2 py-0.5 rounded">Novo</span>
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Fone de Ouvido Bluetooth 5.3 TWS Pro</h3>
-                    <p class="text-xs text-gray-500 mb-3">Alta fidelidade</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 49,90 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Fone%20Bluetooth%20TWS%20Pro" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product 4 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80" alt="Carregador Portátil 10000mAh" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Powerbank 10.000mAh Ultra Fino Visor Digital</h3>
-                    <p class="text-xs text-gray-500 mb-3">Carga dupla</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 55,00 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Powerbank%2010000mAh" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product 5 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80" alt="Relógio Smartwatch" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Smartwatch Series 9 Tela AMOLED Borda Fina</h3>
-                    <p class="text-xs text-gray-500 mb-3">Notificações e Esporte</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 115,00 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Smartwatch%20Series%209" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product 6 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80" alt="Fone Headphone Bluetooth" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Headphone Bluetooth Over-Ear Bass Extra</h3>
-                    <p class="text-xs text-gray-500 mb-3">Isolamento acústico</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 68,00 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Headphone%20Bluetooth" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product 7 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&q=80" alt="Carregador de Parede Turbo" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Fonte de Parede USB-C Turbo 30W PD</h3>
-                    <p class="text-xs text-gray-500 mb-3">Proteção inteligente</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 28,90 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Fonte%20Parede%2030W" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product 8 -->
-            <article class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
-                <div class="relative pt-[100%] bg-white border-b border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1600080486036-7cb4fc88fbdf?w=400&q=80" alt="Suporte Veicular" class="absolute inset-0 w-full h-full object-contain p-4 mix-blend-multiply">
-                </div>
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="text-sm font-bold text-gray-800 mb-1 leading-snug">Suporte Veicular Magnético 360º Painel</h3>
-                    <p class="text-xs text-gray-500 mb-3">Fixação ultra forte</p>
-                    <div class="mt-auto">
-                        <div class="text-lg font-extrabold text-black mb-3">R$ 14,50 <span class="text-[10px] font-normal text-gray-500 uppercase">/ Atacado</span></div>
-                        <a href="https://wa.me/5562996926096?text=Olá,%20tenho%20interesse%20no%20produto:%20Suporte%20Veicular%20Magnético" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-yellow-brand hover:bg-yellow-hover text-black font-bold py-2.5 rounded-lg text-sm transition-colors">
-                            <i class="fa-brands fa-whatsapp mr-1"></i> Comprar
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-    </main>
-
-    <!-- Sessão de Credibilidade (Localização) -->
-    <section class="bg-gray-900 text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
-            <div class="md:w-1/2">
-                <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Venha conhecer nossa loja física</h2>
-                <p class="text-gray-400 mb-8 text-lg">Visite nosso showroom e confira a qualidade dos nossos produtos pessoalmente. Atendimento exclusivo para atacadistas e varejo.</p>
-                
-                <div class="flex flex-col gap-6">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-location-dot text-yellow-brand text-xl"></i>
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white border border-slate-200/60 p-6 rounded-2xl hover-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-brand-bright/10 rounded-xl flex items-center justify-center text-brand-bright text-2xl mb-6 shadow-md shadow-brand-bright/5">
+                            <i class="fa-solid fa-droplet"></i>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-lg mb-1 text-white">Endereço</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed">R. 11 de Janeiro, Quadra 94 - Lote 19/21<br>Vila Aurora Oeste, Goiânia - GO<br>CEP: 74425-100</p>
-                        </div>
+                        <h3 class="text-lg font-bold title-font text-slate-900 mb-3">Recarga de Cartuchos & Toners</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Recargas de altíssimo rendimento para impressoras jato de tinta e laser. Economia extrema com qualidade idêntica ao produto original.
+                        </p>
                     </div>
-
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center shrink-0">
-                            <i class="fa-regular fa-clock text-yellow-brand text-xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-lg mb-1 text-white">Horário de Funcionamento</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Segunda a Sexta: 08:00 – 18:00<br>
-                                Sábado: 08:00 – 13:00<br>
-                                Domingo: 08:00 – 13:30
-                            </p>
-                        </div>
-                    </div>
+                    <a href="https://wa.me/556235810063?text=Olá! Preciso de um orçamento para recarga ou venda de cartuchos e toners." 
+                       target="_blank" rel="noopener noreferrer" 
+                       class="w-full text-center bg-slate-900 hover:bg-brand-bright text-white text-xs font-bold py-3.5 rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp"></i> Fazer Orçamento
+                    </a>
                 </div>
 
-                <div class="mt-8">
-                    <a href="https://maps.app.goo.gl/E37ZhpSnrgfykh99A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-yellow-brand hover:bg-yellow-hover text-black font-bold px-6 py-3 rounded-lg transition-colors">
-                        <i class="fa-solid fa-map-location-dot"></i> Ver no Mapa
+                <!-- Service 2 -->
+                <div class="bg-white border border-slate-200/60 p-6 rounded-2xl hover-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-500 text-2xl mb-6 shadow-md shadow-emerald-500/5">
+                            <i class="fa-solid fa-print"></i>
+                        </div>
+                        <h3 class="text-lg font-bold title-font text-slate-900 mb-3">Manutenção de Impressoras</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Assistência especializada preventiva e corretiva para marcas como HP, Epson, Canon e Brother. Reparos mecânicos, limpeza e desentupimento.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/556235810063?text=Olá! Preciso de assistência e manutenção para minha impressora." 
+                       target="_blank" rel="noopener noreferrer" 
+                       class="w-full text-center bg-slate-900 hover:bg-brand-bright text-white text-xs font-bold py-3.5 rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp"></i> Fazer Orçamento
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white border border-slate-200/60 p-6 rounded-2xl hover-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-indigo-600/10 rounded-xl flex items-center justify-center text-indigo-600 text-2xl mb-6 shadow-md shadow-indigo-600/5">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                        <h3 class="text-lg font-bold title-font text-slate-900 mb-3">Computadores & Notebooks</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Manutenção preventiva e de hardware. Upgrades rápidos de SSD e Memória RAM para decolar a performance da sua máquina profissional ou doméstica.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/556235810063?text=Olá! Gostaria de um orçamento para manutenção ou upgrade no meu computador/notebook." 
+                       target="_blank" rel="noopener noreferrer" 
+                       class="w-full text-center bg-slate-900 hover:bg-brand-bright text-white text-xs font-bold py-3.5 rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp"></i> Fazer Orçamento
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white border border-slate-200/60 p-6 rounded-2xl hover-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-500 text-2xl mb-6 shadow-md shadow-amber-500/5">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-lg font-bold title-font text-slate-900 mb-3">Redes & Suporte de TI</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                            Montagem e estruturação de redes Wi-Fi e cabeamento de dados. Contratos flexíveis de suporte de TI preventivo para pequenas e médias empresas.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/556235810063?text=Olá! Gostaria de falar sobre suporte de TI e redes de computadores para minha empresa." 
+                       target="_blank" rel="noopener noreferrer" 
+                       class="w-full text-center bg-slate-900 hover:bg-brand-bright text-white text-xs font-bold py-3.5 rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm text-whatsapp"></i> Fazer Orçamento
                     </a>
                 </div>
             </div>
-            <div class="md:w-1/2 w-full">
-                <div class="aspect-video bg-gray-800 rounded-2xl overflow-hidden relative border border-gray-700 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=800&q=80" alt="Fachada da loja" class="w-full h-full object-cover opacity-60">
-                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div class="bg-black/50 backdrop-blur-sm p-4 rounded-full text-white">
-                            <i class="fa-solid fa-store text-4xl"></i>
+        </div>
+    </section>
+
+    <!-- PRODUCTS VITRINE SECTION (INTERACTIVE CATALOG) -->
+    <section id="produtos" class="py-20 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-bright bg-blue-50 border border-blue-200/50 px-3 py-1 rounded-full">Vitrine Digital</span>
+                <h2 class="text-3xl sm:text-4xl font-bold title-font text-slate-900 mt-4 mb-4">Equipamentos e Suprimentos Disponíveis</h2>
+                <p class="text-slate-500 text-base sm:text-lg">Explore nossa seleção de produtos recomendados. A intenção de compra é finalizada no WhatsApp com frete facilitado.</p>
+            </div>
+
+            <!-- INTERACTIVE CONTROL PANEL (SEARCH AND FILTER TABS) -->
+            <div class="max-w-4xl mx-auto bg-brand-ice border border-slate-200 p-5 sm:p-6 rounded-2xl mb-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                <!-- Category Tabs -->
+                <div class="flex items-center bg-white border border-slate-200 p-1.5 rounded-xl w-full md:w-auto overflow-x-auto no-scrollbar scroll-smooth gap-1">
+                    <button class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-white bg-slate-900 shadow-sm" 
+                            id="tab-all" onclick="filterCategory('all')">
+                        Todos
+                    </button>
+                    <button class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900" 
+                            id="tab-suprimentos" onclick="filterCategory('suprimentos')">
+                        Suprimentos
+                    </button>
+                    <button class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900" 
+                            id="tab-perifericos" onclick="filterCategory('perifericos')">
+                        Acessórios & Periféricos
+                    </button>
+                </div>
+
+                <!-- Instant Search Bar -->
+                <div class="relative w-full md:max-w-xs flex items-center bg-white border border-slate-200 rounded-xl p-1">
+                    <input type="text" id="search-input" onkeyup="searchProducts()" 
+                           placeholder="Pesquisar produto..." 
+                           class="w-full bg-transparent px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none">
+                    <button class="w-9 h-9 bg-brand-navy rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-colors duration-200">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT GRID -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                
+                <!-- Product 1 -->
+                <article class="catalog-item bg-brand-light border border-slate-200/80 rounded-2xl overflow-hidden hover-card flex flex-col shadow-sm" 
+                         data-category="suprimentos" data-title="toner compativel premium cf283a 83a hp">
+                    <!-- Clean Product Image Wrapper -->
+                    <div class="relative pt-[80%] bg-white border-b border-slate-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=400&q=80" 
+                             alt="Toner Compatível CF283A 83A" 
+                             class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply">
+                        <span class="absolute top-3 left-3 bg-brand-navy text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md">Suprimento</span>
+                    </div>
+                    <!-- Details -->
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-base font-bold text-slate-900 mb-1 tracking-tight">Toner Compatível Premium CF283A / 83A</h3>
+                        <p class="text-xs text-slate-400 font-semibold mb-4 uppercase">Alto rendimento (~1.500 páginas)</p>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-1.5 mb-4">
+                                <span class="text-xs text-slate-400 font-semibold BRL">A partir de</span>
+                                <span class="text-2xl font-black text-slate-900">R$ 49,90</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openProductModal('toner-83a')" 
+                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold py-3 rounded-xl transition-all">
+                                    Ver Detalhes
+                                </button>
+                                <a href="https://wa.me/556235810063?text=Olá! Tenho interesse no Toner Compatível CF283A/83A. Gostaria de verificar a disponibilidade." 
+                                   target="_blank" rel="noopener noreferrer" 
+                                   class="bg-whatsapp hover:bg-whatsapp-hover text-white text-center text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Consultar
+                                </a>
+                            </div>
                         </div>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="catalog-item bg-brand-light border border-slate-200/80 rounded-2xl overflow-hidden hover-card flex flex-col shadow-sm" 
+                         data-category="suprimentos" data-title="cartucho de tinta hp 667 original colorido">
+                    <div class="relative pt-[80%] bg-white border-b border-slate-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=400&q=80" 
+                             alt="Cartucho HP 667 Original" 
+                             class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply">
+                        <span class="absolute top-3 left-3 bg-brand-navy text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md">Suprimento</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-base font-bold text-slate-900 mb-1 tracking-tight">Cartucho de Tinta HP 667 Colorido Original</h3>
+                        <p class="text-xs text-slate-400 font-semibold mb-4 uppercase">Original HP | 2ml</p>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-1.5 mb-4">
+                                <span class="text-xs text-slate-400 font-semibold BRL">Preço médio</span>
+                                <span class="text-2xl font-black text-slate-900">R$ 84,90</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openProductModal('hp667')" 
+                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold py-3 rounded-xl transition-all">
+                                    Ver Detalhes
+                                </button>
+                                <a href="https://wa.me/556235810063?text=Olá! Tenho interesse no Cartucho HP 667 Colorido. Gostaria de verificar a disponibilidade." 
+                                   target="_blank" rel="noopener noreferrer" 
+                                   class="bg-whatsapp hover:bg-whatsapp-hover text-white text-center text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="catalog-item bg-brand-light border border-slate-200/80 rounded-2xl overflow-hidden hover-card flex flex-col shadow-sm" 
+                         data-category="perifericos" data-title="teclado sem fio logitech k270 ergonômico office">
+                    <div class="relative pt-[80%] bg-white border-b border-slate-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" 
+                             alt="Teclado Logitech K270" 
+                             class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply">
+                        <span class="absolute top-3 left-3 bg-brand-royal text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md">Periférico</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-base font-bold text-slate-900 mb-1 tracking-tight">Teclado Sem Fio Logitech K270</h3>
+                        <p class="text-xs text-slate-400 font-semibold mb-4 uppercase">Conexão 2.4GHz | Resistente a Respingos</p>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-1.5 mb-4">
+                                <span class="text-xs text-slate-400 font-semibold BRL">Preço médio</span>
+                                <span class="text-2xl font-black text-slate-900">R$ 129,90</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openProductModal('tecladok270')" 
+                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold py-3 rounded-xl transition-all">
+                                    Ver Detalhes
+                                </button>
+                                <a href="https://wa.me/556235810063?text=Olá! Tenho interesse no Teclado Sem Fio Logitech K270. Gostaria de verificar a disponibilidade." 
+                                   target="_blank" rel="noopener noreferrer" 
+                                   class="bg-whatsapp hover:bg-whatsapp-hover text-white text-center text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 4 -->
+                <article class="catalog-item bg-brand-light border border-slate-200/80 rounded-2xl overflow-hidden hover-card flex flex-col shadow-sm" 
+                         data-category="perifericos" data-title="mouse sem fio dell ms116 premium office">
+                    <div class="relative pt-[80%] bg-white border-b border-slate-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=400&q=80" 
+                             alt="Mouse Dell MS116" 
+                             class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply">
+                        <span class="absolute top-3 left-3 bg-brand-royal text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md">Periférico</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-base font-bold text-slate-900 mb-1 tracking-tight">Mouse Sem Fio Dell Premium</h3>
+                        <p class="text-xs text-slate-400 font-semibold mb-4 uppercase">Alta precisão | Ergonômico</p>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-1.5 mb-4">
+                                <span class="text-xs text-slate-400 font-semibold BRL">Preço médio</span>
+                                <span class="text-2xl font-black text-slate-900">R$ 59,90</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openProductModal('mousedell')" 
+                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold py-3 rounded-xl transition-all">
+                                    Ver Detalhes
+                                </button>
+                                <a href="https://wa.me/556235810063?text=Olá! Tenho interesse no Mouse Sem Fio Dell Premium. Gostaria de verificar a disponibilidade." 
+                                   target="_blank" rel="noopener noreferrer" 
+                                   class="bg-whatsapp hover:bg-whatsapp-hover text-white text-center text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 5 -->
+                <article class="catalog-item bg-brand-light border border-slate-200/80 rounded-2xl overflow-hidden hover-card flex flex-col shadow-sm" 
+                         data-category="perifericos" data-title="ssd externo portatil kingston xs1000 1tb usb 3.2">
+                    <div class="relative pt-[80%] bg-white border-b border-slate-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1601524909162-be87252be298?auto=format&fit=crop&w=400&q=80" 
+                             alt="SSD Externo Kingston 1TB" 
+                             class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply">
+                        <span class="absolute top-3 left-3 bg-brand-royal text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md">Periférico</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-base font-bold text-slate-900 mb-1 tracking-tight">SSD Externo Kingston 1TB Portátil</h3>
+                        <p class="text-xs text-slate-400 font-semibold mb-4 uppercase">USB 3.2 Gen 2 | Até 1.050MB/s</p>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-1.5 mb-4">
+                                <span class="text-xs text-slate-400 font-semibold BRL">Preço médio</span>
+                                <span class="text-2xl font-black text-slate-900">R$ 489,90</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openProductModal('ssdkingston')" 
+                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold py-3 rounded-xl transition-all">
+                                    Ver Detalhes
+                                </button>
+                                <a href="https://wa.me/556235810063?text=Olá! Tenho interesse no SSD Externo Kingston 1TB Portátil. Gostaria de verificar a disponibilidade." 
+                                   target="_blank" rel="noopener noreferrer" 
+                                   class="bg-whatsapp hover:bg-whatsapp-hover text-white text-center text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 6 -->
+                <article class="catalog-item bg-brand-light border border-slate-200/80 rounded-2xl overflow-hidden hover-card flex flex-col shadow-sm" 
+                         data-category="suprimentos" data-title="cartucho de tinta canon pg-140 original preto">
+                    <div class="relative pt-[80%] bg-white border-b border-slate-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=400&q=80" 
+                             alt="Cartucho Canon PG-140" 
+                             class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply">
+                        <span class="absolute top-3 left-3 bg-brand-navy text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md">Suprimento</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-base font-bold text-slate-900 mb-1 tracking-tight">Cartucho Canon PG-140 Original Preto</h3>
+                        <p class="text-xs text-slate-400 font-semibold mb-4 uppercase">Original Canon | 8ml</p>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-1.5 mb-4">
+                                <span class="text-xs text-slate-400 font-semibold BRL">Preço médio</span>
+                                <span class="text-2xl font-black text-slate-900">R$ 99,90</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openProductModal('canonpg140')" 
+                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold py-3 rounded-xl transition-all">
+                                    Ver Detalhes
+                                </button>
+                                <a href="https://wa.me/556235810063?text=Olá! Tenho interesse no Cartucho Canon PG-140 Preto. Gostaria de verificar a disponibilidade." 
+                                   target="_blank" rel="noopener noreferrer" 
+                                   class="bg-whatsapp hover:bg-whatsapp-hover text-white text-center text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Empty Search Alert -->
+            <div id="empty-state" class="hidden text-center max-w-md mx-auto py-12">
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 text-2xl mx-auto mb-4 border border-slate-200">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-800 mb-1">Nenhum produto encontrado</h3>
+                <p class="text-slate-400 text-sm">Tente reescrever a busca ou trocar a categoria selecionada.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BRANDS & LOCAL CREDIBILITY SECTION -->
+    <section id="localizacao" class="py-20 lg:py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Brands Faixa -->
+            <div class="text-center mb-16">
+                <span class="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-6 block">Marcas Parceiras & Assistência Técnica</span>
+                <div class="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60">
+                    <span class="text-2xl font-extrabold title-font tracking-tighter text-slate-500 hover:text-brand-navy transition-colors">HP</span>
+                    <span class="text-2xl font-extrabold title-font tracking-tighter text-slate-500 hover:text-brand-navy transition-colors">EPSON</span>
+                    <span class="text-2xl font-extrabold title-font tracking-tighter text-slate-500 hover:text-brand-navy transition-colors">DELL</span>
+                    <span class="text-2xl font-extrabold title-font tracking-tighter text-slate-500 hover:text-brand-navy transition-colors">CANON</span>
+                    <span class="text-2xl font-extrabold title-font tracking-tighter text-slate-500 hover:text-brand-navy transition-colors">BROTHER</span>
+                    <span class="text-2xl font-extrabold title-font tracking-tighter text-slate-500 hover:text-brand-navy transition-colors">LENOVO</span>
+                </div>
+            </div>
+
+            <!-- Address and Interactive Maps mockup (Split Screen) -->
+            <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm grid lg:grid-cols-12 gap-0">
+                <!-- Info block (Col 5) -->
+                <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-bright bg-blue-50 border border-blue-200/50 px-3 py-1 rounded-full mb-6 inline-block">Visite Nossa Loja</span>
+                        <h2 class="text-3xl font-bold title-font text-slate-900 mb-6">Atendimento Presencial e Retiradas</h2>
+                        
+                        <div class="space-y-6">
+                            <!-- Address -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 bg-slate-100 rounded-xl flex items-center justify-center text-slate-800 text-lg shrink-0 border border-slate-200">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">Endereço Físico Exato</h4>
+                                    <p class="text-slate-500 text-sm leading-relaxed">
+                                        Avenida Abel Coimbra, 972<br>
+                                        Setor Cidade Jardim, Goiânia - GO<br>
+                                        CEP: 74425-250
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Hours -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 bg-slate-100 rounded-xl flex items-center justify-center text-slate-800 text-lg shrink-0 border border-slate-200">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">Horário de Funcionamento</h4>
+                                    <p class="text-slate-500 text-sm leading-relaxed">
+                                        Segunda a Sexta: 08:00 às 18:00<br>
+                                        Sábado: 08:00 às 12:00
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <a href="https://maps.app.goo.gl/3UjM3arDwjrKAoMA7" 
+                           target="_blank" rel="noopener noreferrer" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-brand-navy hover:-translate-y-0.5 transition-all text-white font-bold px-6 py-4 rounded-xl shadow-md">
+                            <i class="fa-solid fa-map-location-dot"></i> Como Chegar (Google Maps)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Styled Maps Mockup Graphic (Col 7) -->
+                <div class="lg:col-span-7 bg-slate-200 min-h-[350px] relative overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+                    <!-- Stylized SVG Background representation of Map coordinates -->
+                    <div class="absolute inset-0 opacity-15">
+                        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <rect width="40" height="40" fill="none" />
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="black" stroke-width="1.5" />
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+                            <!-- Abstract map route lines -->
+                            <path d="M 0 100 Q 150 120 300 100 T 600 80 T 900 120" fill="none" stroke="black" stroke-width="6"/>
+                            <path d="M 200 0 Q 220 180 200 360 T 220 540" fill="none" stroke="black" stroke-width="5"/>
+                            <path d="M 450 0 L 480 600" fill="none" stroke="black" stroke-width="4"/>
+                        </svg>
+                    </div>
+
+                    <!-- Glowing marker representing the store location -->
+                    <div class="relative z-10 p-6 bg-white/85 backdrop-blur-md rounded-2xl shadow-xl max-w-sm border border-slate-200/50 flex flex-col items-center">
+                        <div class="w-14 h-14 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg shadow-red-500/20 mb-4 animate-bounce">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h4 class="font-extrabold text-slate-800 title-font mb-1 text-base">Cyber Cartuchos e Informática</h4>
+                        <p class="text-xs text-slate-500 mb-4">Avenida Abel Coimbra, 972 - Cidade Jardim</p>
+                        <a href="https://maps.app.goo.gl/3UjM3arDwjrKAoMA7" 
+                           target="_blank" rel="noopener noreferrer" 
+                           class="bg-brand-bright hover:bg-blue-600 text-white font-bold text-xs px-5 py-2.5 rounded-lg shadow-md transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-street-view"></i> Abrir Navegação Externa
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 pt-12 pb-6">
-        <div class="max-w-7xl mx-auto px-4 text-center md:text-left grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div>
-                <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
-                    <i class="fa-solid fa-microchip text-2xl text-yellow-brand"></i>
-                    <h2 class="text-xl font-extrabold text-black">Praticamente Tudo</h2>
+    <!-- FOOTER -->
+    <footer class="bg-brand-navy border-t border-brand-blue/30 text-slate-400 py-16 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12 border-b border-brand-blue/40">
+                
+                <!-- Col 1: Store Intro (Col 5) -->
+                <div class="md:col-span-5 flex flex-col items-start gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-brand-bright rounded-lg flex items-center justify-center shadow-md shadow-brand-bright/20">
+                            <i class="fa-solid fa-print text-white text-base"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-tight title-font">
+                            Cyber <span class="text-brand-bright">Cartuchos</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        O seu parceiro de confiança para assistência preventiva, recarga de insumos, suprimentos de impressão de alto rendimento e upgrades de informática em Goiânia, GO.
+                    </p>
+                    <div class="flex items-center gap-3 text-slate-500 text-sm mt-2">
+                        <i class="fa-solid fa-phone text-brand-bright"></i> Tel Comercial: (62) 3581-0063
+                    </div>
                 </div>
-                <p class="text-sm text-gray-500 mb-4 max-w-xs mx-auto md:mx-0">O seu parceiro ideal em tecnologia e acessórios. Atacado e Varejo com os melhores preços.</p>
-            </div>
-            <div>
-                <h4 class="font-bold text-gray-900 mb-4 uppercase text-sm">Links Rápidos</h4>
-                <ul class="space-y-2 text-sm text-gray-500">
-                    <li><a href="#" class="hover:text-yellow-brand transition-colors">Início</a></li>
-                    <li><a href="#" class="hover:text-yellow-brand transition-colors">Produtos</a></li>
-                    <li><a href="https://wa.me/5562996926096" target="_blank" class="hover:text-yellow-brand transition-colors">Falar com Vendedor</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="font-bold text-gray-900 mb-4 uppercase text-sm">Aviso Importante</h4>
-                <div class="bg-gray-50 border border-gray-200 p-4 rounded-lg text-sm text-gray-600 flex gap-3 text-left">
-                    <i class="fa-solid fa-circle-info text-yellow-brand text-lg mt-0.5 shrink-0"></i>
-                    <p>Apenas mostruário online. Todas as vendas, orçamentos e dúvidas são tratadas exclusivamente via atendimento no WhatsApp ou presencialmente em nossa loja.</p>
+
+                <!-- Col 2: Navigation Links (Col 3) -->
+                <div class="md:col-span-3">
+                    <h4 class="font-bold text-slate-200 title-font text-sm uppercase tracking-wider mb-4 border-l-2 border-brand-bright pl-2">Links Rápidos</h4>
+                    <ul class="space-y-2.5 text-sm font-medium">
+                        <li><a href="#" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition-colors">Nossos Serviços</a></li>
+                        <li><a href="#produtos" class="hover:text-white transition-colors">Vitrine de Produtos</a></li>
+                        <li><a href="#localizacao" class="hover:text-white transition-colors">Como Chegar</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Warning Message (Col 4) -->
+                <div class="md:col-span-4 bg-brand-blue/30 border border-slate-700/30 p-5 rounded-2xl flex gap-3 text-left">
+                    <div class="text-slate-400 text-xl mt-0.5 shrink-0">
+                        <i class="fa-solid fa-circle-info text-amber-500"></i>
+                    </div>
+                    <div class="text-xs leading-relaxed text-slate-300">
+                        <h5 class="font-bold text-slate-200 mb-1">Apenas Vitrine Online</h5>
+                        <p>Consulte valores e estoque atual via WhatsApp. Não trabalhamos com carrinho ou checkout nativo no site. Todo o faturamento é coordenado de forma personalizada e segura no atendimento.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-4 border-t border-gray-200 pt-6 text-center">
-            <p class="text-xs text-gray-400">&copy; 2026 Praticamente Tudo - Distribuidor de Eletrônicos. Todos os direitos reservados.</p>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Cyber Cartuchos e Informática. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <span class="hover:text-slate-400 transition-colors">CNPJ / Inscrição em Goiânia</span>
+                    <span>&bull;</span>
+                    <span class="hover:text-slate-400 transition-colors">Desenvolvido com Rigor de UX</span>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <!-- Floating Action Button (FAB) WhatsApp -->
-    <a href="https://wa.me/5562996926096?text=Olá,%20estou%20no%20site%20e%20gostaria%20de%20atendimento" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="fixed bottom-6 right-6 bg-whatsapp hover:bg-whatsapp-hover text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform z-50 group">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-        <!-- Tooltip -->
-        <span class="absolute right-full mr-4 bg-white text-gray-800 text-xs font-bold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-            Fale conosco!
+    <!-- PRODUCT MODAL SYSTEM -->
+    <div id="product-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="closeModalOnOuterClick(event)">
+        <div class="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative border border-slate-200/50 flex flex-col transform scale-95 transition-transform duration-300" id="modal-container">
+            
+            <!-- Header bar with category and close button -->
+            <div class="px-6 pt-6 flex items-center justify-between">
+                <span id="modal-badge" class="bg-brand-navy text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md">Categoria</span>
+                <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-800 transition-colors focus:outline-none">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6">
+                <!-- Graphic / Image banner of modal -->
+                <div class="w-full h-48 bg-slate-50 rounded-2xl overflow-hidden mb-6 flex items-center justify-center border border-slate-100">
+                    <img id="modal-image" src="" alt="Produto modal" class="max-h-full max-w-full object-contain p-4 mix-blend-multiply">
+                </div>
+
+                <!-- Text Details -->
+                <h3 id="modal-title" class="text-xl font-bold title-font text-slate-900 mb-2 leading-snug">Nome do Produto</h3>
+                <p id="modal-category-text" class="text-xs text-slate-400 font-semibold mb-4 uppercase">Subtipo de produto</p>
+                
+                <p id="modal-description" class="text-slate-500 text-sm leading-relaxed mb-6">
+                    Descrição aprofundada das especificações técnicas do produto, vantagens e compatibilidades detalhadas.
+                </p>
+
+                <!-- Footer row with Price and CTA -->
+                <div class="flex items-center justify-between border-t border-slate-100 pt-6 mt-2">
+                    <div class="flex flex-col">
+                        <span class="text-xs text-slate-400 font-semibold">Valor Sugerido</span>
+                        <span id="modal-price" class="text-2xl font-black text-slate-900">R$ 0,00</span>
+                    </div>
+                    <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" 
+                       class="bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm px-6 py-3.5 rounded-xl flex items-center gap-2 shadow-lg shadow-whatsapp/20 transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Consultar Estoque
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING ACTION BUTTON (FAB) WHATSAPP -->
+    <a href="https://wa.me/556235810063?text=Olá! Estava navegando no site da Cyber Cartuchos e gostaria de tirar uma dúvida." 
+       target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 w-14 h-14 bg-whatsapp hover:bg-whatsapp-hover text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 duration-300 transition-all z-40 group animate-bounce-slow">
+        <!-- Floating ping animation rings -->
+        <span class="absolute inset-0 rounded-full bg-whatsapp/40 animate-ping opacity-75"></span>
+        <i class="fa-brands fa-whatsapp text-3xl relative z-10"></i>
+        
+        <!-- Hover Tooltip text -->
+        <span class="absolute right-full mr-4 bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">
+            Fale Conosco agora!
         </span>
     </a>
 
+    <!-- SPA FUNCTIONALITIES & DYNAMIC BEHAVIORS -->
+    <script>
+        // Database for product details modal
+        const productDatabase = {
+            'toner-83a': {
+                title: 'Toner Compatível Premium CF283A / 83A',
+                category: 'Suprimento',
+                categoryText: 'Alto rendimento (~1.500 páginas)',
+                image: 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=400&q=80',
+                description: 'Toner 100% novo, compatível com diversas impressoras HP LaserJet (M127fn, M127fw, M125a, M125nw, M201, M225). Entrega rendimento idêntico ao original, com excelente fixação no papel e pretos profundos para todos os seus documentos de escritório.',
+                price: 'R$ 49,90',
+                whatsapp: 'Olá! Tenho interesse no Toner Compatível CF283A/83A (R$ 49,90). Gostaria de confirmar se há unidades no estoque para retirada hoje.'
+            },
+            'hp667': {
+                title: 'Cartucho de Tinta HP 667 Colorido Original',
+                category: 'Suprimento',
+                categoryText: 'Original HP | 2ml',
+                image: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=400&q=80',
+                description: 'Cartucho original de tinta HP colorido para impressoras HP DeskJet Ink Advantage (modelos 2774, 2776, 6476, entre outros). Ideal para impressões coloridas brilhantes e nítidas com tecnologia anti-mancha patenteada pela HP.',
+                price: 'R$ 84,90',
+                whatsapp: 'Olá! Tenho interesse no Cartucho HP 667 Colorido Original (R$ 84,90). Gostaria de confirmar se há unidades no estoque.'
+            },
+            'tecladok270': {
+                title: 'Teclado Sem Fio Logitech K270',
+                category: 'Periférico',
+                categoryText: 'Conexão 2.4GHz | Resistente a Respingos',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80',
+                description: 'Teclado padrão completo (com teclado numérico lateral) equipado com receptor sem fio Logitech Unifying 2.4GHz USB. Design ergonômico resistente a respingos líquidos acidentais e teclas de atalho programáveis para atalhos de mídia rápidos.',
+                price: 'R$ 129,90',
+                whatsapp: 'Olá! Tenho interesse no Teclado Sem Fio Logitech K270 (R$ 129,90). Gostaria de consultar se há unidades no estoque.'
+            },
+            'mousedell': {
+                title: 'Mouse Sem Fio Dell Premium',
+                category: 'Periférico',
+                categoryText: 'Alta precisão | Ergonômico',
+                image: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=400&q=80',
+                description: 'Mouse óptico sem fio Dell com ergonomia ambidestra confortável e sensor de alta precisão de 1000 DPI. Bateria de longa duração e receptor USB nano discreto. Confiabilidade e precisão corporativa no seu dia a dia profissional.',
+                price: 'R$ 59,90',
+                whatsapp: 'Olá! Tenho interesse no Mouse Sem Fio Dell Premium (R$ 59,90). Gostaria de verificar a disponibilidade no estoque.'
+            },
+            'ssdkingston': {
+                title: 'SSD Externo Kingston XS1000 1TB Portátil',
+                category: 'Periférico',
+                categoryText: 'USB 3.2 Gen 2 | Até 1.050MB/s',
+                image: 'https://images.unsplash.com/photo-1601524909162-be87252be298?auto=format&fit=crop&w=400&q=80',
+                description: 'Unidade de estado sólido portátil ultra-compacta Kingston. Utiliza tecnologia USB 3.2 Gen 2 para oferecer velocidades de leitura sequencial de até 1.050 MB/s e gravação de até 1.000 MB/s. Armazene e transfira arquivos pesados de forma ultra-veloz no bolso.',
+                price: 'R$ 489,90',
+                whatsapp: 'Olá! Tenho interesse no SSD Externo Kingston XS1000 1TB Portátil (R$ 489,90). Gostaria de consultar o estoque.'
+            },
+            'canonpg140': {
+                title: 'Cartucho Canon PG-140 Original Preto',
+                category: 'Suprimento',
+                categoryText: 'Original Canon | 8ml',
+                image: 'https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=400&q=80',
+                description: 'Cartucho preto original de tinta Canon PG-140 para uso em impressoras PIXMA (MG2110, MG2210, MG3110, MG3210, MG4110, MG4210). Pigmentos formulados para impressões de textos super pretos e nítidos que não desbotam.',
+                price: 'R$ 99,90',
+                whatsapp: 'Olá! Tenho interesse no Cartucho Canon PG-140 Preto Original (R$ 99,90). Gostaria de verificar a disponibilidade do insumo.'
+            }
+        };
+
+        // Mobile Menu Toggling
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', toggleMenu);
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('translate-x-0');
+            if (isOpen) {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('-translate-x-full');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            } else {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                menuIcon.className = 'fa-solid fa-xmark text-xl';
+            }
+        }
+
+        // DYNAMIC CATALOG SEARCH ENGINE
+        let currentFilter = 'all';
+
+        function filterCategory(category) {
+            currentFilter = category;
+            
+            // Highlight correct tab element
+            const tabs = {
+                all: document.getElementById('tab-all'),
+                suprimentos: document.getElementById('tab-suprimentos'),
+                perifericos: document.getElementById('tab-perifericos')
+            };
+
+            Object.keys(tabs).forEach(key => {
+                if (key === category) {
+                    tabs[key].className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-white bg-slate-900 shadow-sm";
+                } else {
+                    tabs[key].className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900";
+                }
+            });
+
+            // Re-apply filter rules
+            runCatalogFiltering();
+        }
+
+        function searchProducts() {
+            // Filter is automatically re-run whenever keys are pressed
+            runCatalogFiltering();
+        }
+
+        function runCatalogFiltering() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const items = document.querySelectorAll('.catalog-item');
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                const itemTitle = item.getAttribute('data-title');
+                
+                const matchesCategory = (currentFilter === 'all' || itemCategory === currentFilter);
+                const matchesSearch = (!query || itemTitle.includes(query));
+
+                if (matchesCategory && matchesSearch) {
+                    // Show item with transition
+                    item.style.display = 'flex';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 20);
+                    visibleCount++;
+                } else {
+                    // Hide item with transition
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+
+            // Handle empty state banner toggle
+            const emptyState = document.getElementById('empty-state');
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // PRODUCT MODAL DETAILS SPA
+        const modal = document.getElementById('product-modal');
+        const modalContainer = document.getElementById('modal-container');
+
+        function openProductModal(productId) {
+            const product = productDatabase[productId];
+            if (!product) return;
+
+            // Fill modal elements
+            document.getElementById('modal-badge').innerText = product.category;
+            document.getElementById('modal-image').src = product.image;
+            document.getElementById('modal-image').alt = product.title;
+            document.getElementById('modal-title').innerText = product.title;
+            document.getElementById('modal-category-text').innerText = product.categoryText;
+            document.getElementById('modal-description').innerText = product.description;
+            document.getElementById('modal-price').innerText = product.price;
+
+            // Encoded WhatsApp dynamic link setup
+            const basePhone = '556235810063';
+            const encodedText = encodeURIComponent(product.whatsapp);
+            document.getElementById('modal-whatsapp-link').href = `https://wa.me/${basePhone}?text=${encodedText}`;
+
+            // Reveal modal with animation
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContainer.classList.remove('scale-95');
+                modalContainer.classList.add('scale-100');
+            }, 20);
+        }
+
+        function closeProductModal() {
+            modalContainer.classList.remove('scale-100');
+            modalContainer.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 250);
+        }
+
+        function closeModalOnOuterClick(event) {
+            if (event.target === modal) {
+                closeProductModal();
+            }
+        }
+    </script>
 </body>
 </html>
